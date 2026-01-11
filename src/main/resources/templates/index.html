@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lost & Found Portal</title>
+
+    <!-- Main Portal CSS -->
+    <link rel="stylesheet" href="/css/portal-style.css">
+
+    <!-- Font Awesome CDN (REQUIRED FOR LOGO ICON) -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+          integrity="sha512-rOA1pnsF0N8zK+T+KjU2Eh+1FJyUJvZP5m1/tZVxI6L4z9Qj1f0fGv+mE8Vj6U6tH+6M4k6nfg9hA0pjrP2wQ=="
+          crossorigin="anonymous"
+          referrerpolicy="no-referrer" />
+</head>
+
+<body class="portal-body">
+
+<!-- Navbar -->
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="hero-content">
+        <h1 class="portal-hero-title">
+            Welcome to the Lost & Found Portal
+        </h1>
+        <p class="portal-hero-subtitle">
+            Report lost items, find your belongings, or help others by reporting found items.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="/lost-items" class="hero-button">View Lost Items</a>
+            <a href="/found-items" class="hero-button">View Found Items</a>
+        </div>
+    </div>
+</section>
+<section class="features-section">
+
+    <div class="feature-card">
+        <img src="/images/e96b85f6-ff5e-4252-943c-f825cd0c82e8.jpg" alt="Report Lost Item" class="feature-image">
+
+        <h2 class="feature-title">Report Lost Item</h2>
+        <p class="feature-description">
+            Quickly submit a report for a lost item and notify others in your area.
+        </p>
+        <a href="/items/report/lost" class="feature-link">
+            Report Now →
+        </a>
+    </div>
+
+    <div class="feature-card">
+        <img src="/images/Wavy_Bus-22_Single-05.jpg" alt="Report Found Item" class="feature-image">
+
+        <h2 class="feature-title">Report Found Item</h2>
+        <p class="feature-description">
+            Help someone find their lost item by reporting items you have found.
+        </p>
+        <a href="/items/report/found" class="feature-link">
+            Report Now →
+        </a>
+    </div>
+
+    <div class="feature-card">
+        <img src="/images/5613.jpg" alt="Search Items" class="feature-image">
+
+        <h2 class="feature-title">Search Items</h2>
+        <p class="feature-description">
+            Use filters to search for lost or found items by category, location, or date.
+        </p>
+        <a href="/search" class="feature-link">
+            Search →
+        </a>
+    </div>
+
+</section>
+
+<!-- Call To Action -->
+<section class="cta-section">
+    <h2 class="cta-title">Join Our Community</h2>
+    <p class="cta-subtitle">
+        Sign up to report items, get alerts, and help others recover their lost belongings.
+    </p>
+    <a href="/register" class="cta-button">
+        Sign Up
+    </a>
+</section>
+
+<!-- Footer -->
+<footer class="portal-footer">
+    <p>© 2025 Lost & Found Portal. All rights reserved.</p>
+</footer>
+
+</body>
+</html>

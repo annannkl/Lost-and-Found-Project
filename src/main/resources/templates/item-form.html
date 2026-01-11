@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${item.id != null ? 'Edit Item' : 'Report Item'}">
+        Item Form
+    </title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/css/portal-style.css">
+</head>
+<body class="bg-gray-100 font-sans">
+
+<!-- Navbar -->
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<div class="container mx-auto p-6 max-w-3xl">
+
+    <h1 class="text-3xl font-bold mb-6"
+        th:text="${item.id != null ? 'Edit Item' : 'Report Lost / Found Item'}">
+        Report Lost / Found Item
+    </h1>
+
+    <!-- Only logged-in users can access -->
+    <div sec:authorize="isAuthenticated()">
+
+        <form th:action="@{/items/save}"
+              th:object="${itemRequest}"
+              method="post"
+              class="bg-white shadow rounded-lg p-6 space-y-4">
+
+            <!-- Hidden ID (used for edit) -->
+            <input type="hidden" th:field="*{id}"/>
+
+            <!-- Title -->
+            <div>
+                <label class="block font-semibold mb-1">Title</label>
+                <input type="text"
+                       th:field="*{title}"
+                       required
+                       class="w-full p-2 border rounded-lg"/>
+                <p th:if="${#fields.hasErrors('title')}"
+                   th:errors="*{title}"
+                   class="text-red-600 text-sm"></p>
+            </div>
+
+            <!-- Description -->
+            <div>
+                <label class="block font-semibold mb-1">Description</label>
+                <textarea th:field="*{description}"
+                          rows="4"
+                          required
+                          class="w-full p-2 border rounded-lg"></textarea>
+                <p th:if="${#fields.hasErrors('description')}"
+                   th:errors="*{description}"
+                   class="text-red-600 text-sm"></p>
+            </div>
+
+            <!-- Category -->
+            <div>
+                <label class="block font-semibold mb-1">Category</label>
+                <select th:field="*{categoryId}"
+                        class="w-full p-2 border rounded-lg">
+                    <option th:each="cat : ${categories}"
+                            th:value="${cat.id}"
+                            th:text="${cat.name}">
+                    </option>
+                </select>
+            </div>
+
+            <!-- Location -->
+            <div>
+                <label class="block font-semibold mb-1">Location</label>
+                <input type="text"
+                       th:field="*{location}"
+                       required
+                       class="w-full p-2 border rounded-lg"/>
+                <p th:if="${#fields.hasErrors('location')}"
+                   th:errors="*{location}"
+                   class="text-red-600 text-sm"></p>
+            </div>
+
+            <!-- Status -->
+            <div>
+                <label class="block font-semibold mb-1">Status</label>
+                <select th:field="*{status}"
+                        class="w-full p-2 border rounded-lg">
+                    <option value="LOST">Lost</option>
+                    <option value="FOUND">Found</option>
+                </select>
+            </div>
+
+            <!-- Submit -->
+            <button
+                    class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700"
+                    th:text="${item.id != null ? 'Update Item' : 'Report Item'}">
+                Report Item
+            </button>
+
+        </form>
+    </div>
+
+    <!-- Message for guests -->
+    <p sec:authorize="!isAuthenticated()"
+       class="text-gray-500 italic">
+        Please log in to report a lost or found item.
+    </p>
+
+</div>
+
+</body>
+</html>

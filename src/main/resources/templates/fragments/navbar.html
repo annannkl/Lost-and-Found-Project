@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lost & Found Portal</title>
+
+    <!-- Font Awesome CDN for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+          integrity="sha512-rOA1pnsF0N8zK+T+KjU2Eh+1FJyUJvZP5m1/tZVxI6L4z9Qj1f0fGv+mE8Vj6U6tH+6M4k6nfg9hA0pjrP2wQ=="
+          crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+
+<div th:fragment="navbar">
+    <nav class="portal-navbar" x-data="{ mobileOpen: false, userOpen: false }">
+
+        <div class="portal-navbar-container">
+            <div class="portal-navbar-inner">
+
+                <a href="/" class="portal-navbar-logo">
+                    <i class="fa-solid fa-house portal-logo-icon"></i>
+                    <span class="portal-logo-text">Lost & Found</span>
+                </a>
+
+
+                <!-- Desktop Links -->
+                <div class="portal-navbar-links">
+                    <a href="/" class="portal-link">Home</a>
+                    <a href="/lost-items" class="portal-link">Lost Items</a>
+                    <a href="/found-items" class="portal-link">Found Items</a>
+
+                    <!-- Admin -->
+                    <a href="/admin-dashboard"
+                       sec:authorize="hasRole('ADMIN')"
+                       class="portal-link portal-admin-link">
+                        Admin Dashboard
+                    </a>
+
+                    <!-- Authenticated -->
+                    <div sec:authorize="isAuthenticated()" class="portal-authenticated">
+                        <span class="portal-username" sec:authentication="name"></span>
+                        <form th:action="@{/logout}" method="post" class="portal-logout-form">
+                            <button class="portal-logout-button">Logout</button>
+                        </form>
+                    </div>
+
+                    <!-- Guest -->
+                    <div sec:authorize="!isAuthenticated()" class="portal-guest">
+                        <a href="/login" class="portal-link">Login</a>
+                        <a href="/register" class="portal-link portal-register-link">Register</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </nav>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+
+</body>
+</html>

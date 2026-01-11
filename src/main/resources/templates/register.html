@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Lost & Found</title>
+    <!-- CSS -->
+    <link rel="stylesheet" href="/css/shared-auth-layout.css">
+</head>
+<body class="auth-background">
+
+<div class="auth-container">
+    <h1 class="auth-title">Create an Account</h1>
+
+    <!-- Error Message -->
+    <p th:if="${error}" class="text-red-600 text-center mb-4" th:text="${error}"></p>
+
+    <form th:action="@{/register}" method="post" class="space-y-4">
+        <div>
+            <label class="auth-label" for="username">Username</label>
+            <input type="text" name="username" id="username" required class="auth-input">
+        </div>
+
+        <div>
+            <label class="auth-label" for="email">Email</label>
+            <input type="email" name="email" id="email" required class="auth-input">
+        </div>
+
+        <div>
+            <label class="auth-label" for="password">Password</label>
+            <input type="password" name="password" id="password" required class="auth-input">
+        </div>
+
+        <div>
+            <label class="auth-label" for="confirmPassword">Confirm Password</label>
+            <input type="password" name="confirmPassword" id="confirmPassword" required class="auth-input">
+        </div>
+
+        <button type="submit" class="register-submit-button">Register</button>
+    </form>
+
+    <p class="auth-footer-text">
+        Already have an account? <a href="/login">Login</a>
+    </p>
+</div>
+
+<script>
+    const form = document.querySelector("form");
+    form.addEventListener("submit", function (e) {
+        const password = document.getElementById("password").value;
+        const confirm = document.getElementById("confirmPassword").value;
+        if (password !== confirm) {
+            e.preventDefault();
+            alert("Passwords do not match");
+        }
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Item Details - Lost & Found</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/css/portal-style.css">
+</head>
+<body class="bg-gray-100 font-sans">
+
+<!-- Navbar -->
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<div class="container mx-auto p-6 max-w-4xl">
+
+    <!-- Item Details -->
+    <section class="bg-white shadow rounded-lg p-6 mb-8">
+
+        <h1 class="text-3xl font-bold mb-4" th:text="${item.title}">
+            Black Wallet
+        </h1>
+
+        <p class="text-gray-600 mb-2">
+            <strong>Category:</strong>
+            <span th:text="${item.categoryName}">Accessories</span>
+        </p>
+
+        <p class="text-gray-600 mb-2">
+            <strong>Location:</strong>
+            <span th:text="${item.location}">City Center</span>
+        </p>
+
+        <p class="text-gray-600 mb-2">
+            <strong>Date:</strong>
+            <span th:text="${item.dateLostOrFound}">2025-12-20</span>
+        </p>
+
+        <p class="text-gray-600 mb-4">
+            <strong>Status:</strong>
+            <span th:text="${item.status}" class="font-semibold">LOST</span>
+        </p>
+
+        <p class="text-gray-800 mb-4">
+            <strong>Description:</strong><br>
+            <span th:text="${item.description}">
+                Leather wallet containing ID cards.
+            </span>
+        </p>
+
+        <!-- MEMBER: Claim Item -->
+        <div sec:authorize="hasRole('MEMBER')" class="mt-4">
+            <form th:action="@{/items/{id}/claim(id=${item.id})}" method="post">
+                <button
+                        class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700">
+                    Claim This Item
+                </button>
+            </form>
+        </div>
+
+        <!-- ADMIN: Moderation Actions -->
+        <div sec:authorize="hasRole('ADMIN')" class="mt-4 flex gap-3">
+
+            <a th:href="@{/admin/items/edit/{id}(id=${item.id})}"
+               class="bg-yellow-500 text-white px-4 py-2 rounded-lg hover:bg-yellow-600">
+                Edit Item
+            </a>
+
+            <form th:action="@{/admin/items/delete/{id}(id=${item.id})}"
+                  method="post"
+                  onsubmit="return confirm('Are you sure you want to delete this item?');">
+                <button
+                        class="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700">
+                    Delete Item
+                </button>
+            </form>
+
+        </div>
+
+    </section>
+
+    <!-- Discussion Board -->
+    <section class="bg-white shadow rounded-lg p-6">
+
+        <h2 class="text-2xl font-bold mb-4">Discussion</h2>
+
+        <!-- Existing Comments -->
+        <div class="space-y-4 mb-6">
+            <div th:each="comment : ${comments}" class="border-b pb-3">
+
+                <p class="text-sm text-gray-500">
+                    <span th:text="${comment.username}">JaneDoe</span>
+                    •
+                    <span th:text="${comment.createdAt}">2025-12-21</span>
+                </p>
+
+                <p class="text-gray-800" th:text="${comment.content}">
+                    I think I saw this near the library.
+                </p>
+            </div>
+        </div>
+
+        <!-- Add Comment -->
+        <div sec:authorize="isAuthenticated()">
+            <form th:action="@{/items/{id}/comments(id=${item.id})}"
+                  method="post"
+                  class="space-y-4">
+
+                <textarea name="content"
+                          rows="3"
+                          required
+                          class="w-full p-2 border rounded-lg"
+                          placeholder="Add a comment..."></textarea>
+
+                <button class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">
+                    Post Comment
+                </button>
+            </form>
+        </div>
+
+        <p sec:authorize="!isAuthenticated()"
+           class="text-gray-500 italic">
+            Please log in to participate in the discussion.
+        </p>
+
+    </section>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Found Items - Lost & Found</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/css/portal-style.css">
+</head>
+<body class="bg-gray-100 font-sans">
+
+<!-- Navbar -->
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<div class="container mx-auto p-6">
+
+    <div class="flex justify-between items-center mb-6">
+        <h1 class="text-3xl font-bold">Found Items</h1>
+
+        <a href="/items/found/new"
+           class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition">
+            + Report Found Item
+        </a>
+    </div>
+
+    <!-- Search -->
+    <form method="get" action="#" class="mb-6 grid grid-cols-1 md:grid-cols-4 gap-4">
+        <input type="text" name="title" placeholder="Title"
+               class="p-2 border rounded-lg">
+        <input type="text" name="location" placeholder="Location"
+               class="p-2 border rounded-lg">
+        <select name="category" class="p-2 border rounded-lg">
+            <option value="">All Categories</option>
+            <option th:each="cat : ${categories}"
+                    th:value="${cat.id}"
+                    th:text="${cat.name}">
+            </option>
+        </select>
+        <button class="bg-green-600 text-white rounded-lg hover:bg-green-700">
+            Search
+        </button>
+    </form>
+
+    <!-- Table -->
+    <div class="bg-white shadow rounded-lg p-6">
+        <table class="min-w-full divide-y divide-gray-200">
+            <thead class="bg-gray-50">
+            <tr>
+                <th class="px-6 py-3 text-xs font-medium uppercase">Title</th>
+                <th class="px-6 py-3 text-xs font-medium uppercase">Category</th>
+                <th class="px-6 py-3 text-xs font-medium uppercase">Location</th>
+                <th class="px-6 py-3 text-xs font-medium uppercase">Reported By</th>
+                <th class="px-6 py-3 text-xs font-medium uppercase">Date Found</th>
+                <th class="px-6 py-3 text-xs font-medium uppercase">Actions</th>
+            </tr>
+            </thead>
+
+            <tbody class="divide-y divide-gray-200">
+            <tr th:each="item : ${foundItems}">
+                <td class="px-6 py-4" th:text="${item.title}">Phone</td>
+                <td class="px-6 py-4" th:text="${item.categoryName}">Electronics</td>
+                <td class="px-6 py-4" th:text="${item.location}">Library</td>
+                <td class="px-6 py-4" th:text="${item.reportedByUsername}">JaneDoe</td>
+                <td class="px-6 py-4" th:text="${item.dateLostOrFound}">2025-12-21</td>
+
+                <td class="px-6 py-4">
+
+                    <a th:href="@{/items/{id}(id=${item.id})}"
+                       class="text-blue-600 hover:underline mr-3">
+                        View
+                    </a>
+
+                    <a th:href="@{/items/{id}/claim(id=${item.id})}"
+                       sec:authorize="isAuthenticated()"
+                       class="text-purple-600 hover:underline mr-3">
+                        Claim
+                    </a>
+
+                    <a th:href="@{/items/found/edit/{id}(id=${item.id})}"
+                       sec:authorize="hasRole('ADMIN')"
+                       class="text-yellow-600 hover:underline mr-3">
+                        Edit
+                    </a>
+
+                    <form th:action="@{/admin/items/{id}/delete(id=${item.id})}"
+                          method="post"
+                          sec:authorize="hasRole('ADMIN')"
+                          class="inline">
+                        <button class="text-red-600 hover:underline">
+                            Delete
+                        </button>
+                    </form>
+
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+</body>
+</html>

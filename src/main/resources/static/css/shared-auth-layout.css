@@ -1,0 +1,152 @@
+/* ==========================
+   Shared modern WOW design
+   ========================== */
+
+/* Background */
+body.auth-background {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Subtle moving overlay */
+body.auth-background::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.03) 1%, transparent 1%);
+    background-size: 50px 50px;
+    animation: moveBG 30s linear infinite;
+    z-index: 0;
+}
+
+@keyframes moveBG {
+    0% { transform: translate(0,0); }
+    100% { transform: translate(50px,50px); }
+}
+
+/* Form container - bigger & glassmorphism */
+.auth-container {
+    width: 90%;
+    max-width: 600px; /* bigger box */
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(25px);
+    border-radius: 25px;
+    padding: 4rem;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    text-align: center;
+    z-index: 1;
+    animation: fadeInUp 0.8s ease forwards;
+}
+
+/* Title */
+.auth-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 3rem; /* bigger */
+    font-weight: 900;
+    margin-bottom: 2.5rem;
+    color: #ffffff;
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.6), 0 0 16px rgba(255, 255, 255, 0.4);
+    animation: titleGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes titleGlow {
+    0% { text-shadow: 0 0 6px rgba(255,255,255,0.4), 0 0 12px rgba(255,255,255,0.2); }
+    100% { text-shadow: 0 0 10px rgba(255,255,255,0.7), 0 0 20px rgba(255,255,255,0.4); }
+}
+
+/* Input styles */
+.auth-label {
+    font-size: 1rem; /* bigger */
+    font-weight: 600;
+    color: #ffffffcc;
+    text-align: left;
+    display: block;
+    margin-bottom: 6px;
+}
+
+.auth-input {
+    width: 100%;
+    padding: 18px 20px; /* bigger input */
+    margin-bottom: 20px;
+    border-radius: 15px;
+    border: none;
+    background: rgba(255,255,255,0.15);
+    box-shadow: inset 6px 6px 12px rgba(0,0,0,0.2), inset -6px -6px 12px rgba(255,255,255,0.05);
+    font-size: 1.1rem;
+    color: #fff;
+    transition: all 0.3s ease;
+}
+
+.auth-input::placeholder {
+    color: #ffffffaa;
+}
+
+.auth-input:focus {
+    outline: none;
+    box-shadow: inset 3px 3px 8px rgba(0,0,0,0.4), inset -3px -3px 8px rgba(255,255,255,0.2);
+    background: rgba(255,255,255,0.2);
+}
+
+/* Buttons */
+.register-submit-button, .login-submit-button {
+    width: 100%;
+    padding: 18px;
+    margin-top: 1.5rem;
+    border: none;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #6a11cb, #2575fc); /* purple-blue gradient */
+    color: #ffffff;
+    font-size: 1.15rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+}
+
+.register-submit-button:hover, .login-submit-button:hover {
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.45);
+}
+
+/* Footer links */
+.auth-footer-text {
+    text-align: center;
+    margin-top: 2rem;
+    font-size: 1rem;
+    color: #ffffffcc;
+}
+
+.auth-footer-text a {
+    color: #ffb347;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.auth-footer-text a:hover {
+    text-decoration: underline;
+    color: #ffe47a;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Error message */
+.text-red-600 {
+    color: #ff6b6b;
+    margin-bottom: 1.2rem;
+    font-weight: 600;
+}
